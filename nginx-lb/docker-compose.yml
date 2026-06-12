@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  nginx-lb:
+    build: .
+    ports:
+      - "8080:80"              # host:8080 → container:80
+    networks:
+      - app-net
+    depends_on:
+      - backend1
+      - backend2
+      - backend3
+
+  backend1:
+    image: backend:go          # ← your real backend image
+    networks:
+      - app-net
+
+  backend2:
+    image: backend:go
+    networks:
+      - app-net
+
+  backend3:
+    image: backend:go
+    networks:
+      - app-net
+
+networks:
+  app-net:
+    driver: bridge
